@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Event Details{% endblock %}
+
+{% block body %}
+<h1>{{ event.title }}</h1>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">
+            {{ event.title }}
+            <span class="badge bg-{{ event.status == 'published' ? 'success' : (event.status == 'cancelled' ? 'danger' : 'secondary') }}">
+                {{ event.status }}
+            </span>
+        </h5>
+        <p class="card-text">{{ event.description }}</p>
+        
+        <table class="table">
+            <tbody>
+                <tr>
+                    <th>Venue</th>
+                    <td>
+                        <a href="{{ path('app_venue_show', {'id': event.venue.id}) }}">
+                            {{ event.venue.name }}
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Address</th>
+                    <td>{{ event.venue.address }}</td>
+                </tr>
+                <tr>
+                    <th>Start Date</th>
+                    <td>{{ event.startDate|date('F j, Y g:i A') }}</td>
+                </tr>
+                <tr>
+                    <th>End Date</th>
+                    <td>{{ event.endDate|date('F j, Y g:i A') }}</td>
+                </tr>
+                <tr>
+                    <th>Price</th>
+                    <td>${{ event.price }}</td>
+                </tr>
+                <tr>
+                    <th>Max Attendees</th>
+                    <td>{{ event.maxAttendees }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="{{ path('app_event_edit', {'id': event.id}) }}" class="btn btn-warning">Edit</a>
+    <a href="{{ path('app_event_index') }}" class="btn btn-secondary">Back to list</a>
+</div>
+{% endblock %}

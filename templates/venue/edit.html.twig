@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Venue{% endblock %}
+
+{% block body %}
+<h1>Edit Venue</h1>
+
+{{ form_start(form) }}
+    <div class="mb-3">
+        {{ form_label(form.name, null, {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.name) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.address, null, {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.address, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.address) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.capacity, null, {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.capacity, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.capacity) }}
+    </div>
+
+    <button type="submit" class="btn btn-primary">{{ form.save.vars.label }}</button>
+    <a href="{{ path('app_venue_index') }}" class="btn btn-secondary">Back to list</a>
+{{ form_end(form) }}
+
+<form method="post" action="{{ path('app_venue_delete', {'id': venue.id}) }}" onsubmit="return confirm('Are you sure you want to delete this venue?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ venue.id) }}">
+    <button type="submit" class="btn btn-danger mt-3">Delete</button>
+</form>
+{% endblock %}

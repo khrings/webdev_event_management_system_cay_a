@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Venue Details{% endblock %}
+
+{% block body %}
+<h1>Venue Details</h1>
+
+<table class="table">
+    <tbody>
+        <tr>
+            <th>ID</th>
+            <td>{{ venue.id }}</td>
+        </tr>
+        <tr>
+            <th>Name</th>
+            <td>{{ venue.name }}</td>
+        </tr>
+        <tr>
+            <th>Address</th>
+            <td>{{ venue.address }}</td>
+        </tr>
+        <tr>
+            <th>Capacity</th>
+            <td>{{ venue.capacity }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>Events at this Venue</h2>
+<ul class="list-group mb-3">
+    {% for event in venue.events %}
+        <li class="list-group-item">
+            <strong>{{ event.title }}</strong> - {{ event.startDate|date('Y-m-d H:i') }}
+            <span class="badge bg-{{ event.status == 'published' ? 'success' : (event.status == 'cancelled' ? 'danger' : 'secondary') }}">
+                {{ event.status }}
+            </span>
+        </li>
+    {% else %}
+        <li class="list-group-item">No events scheduled</li>
+    {% endfor %}
+</ul>
+
+<a href="{{ path('app_venue_edit', {'id': venue.id}) }}" class="btn btn-warning">Edit</a>
+<a href="{{ path('app_venue_index') }}" class="btn btn-secondary">Back to list</a>
+{% endblock %}

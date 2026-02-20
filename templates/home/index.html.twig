@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home{% endblock %}
+
+{% block body %}
+<div class="jumbotron">
+    <h1 class="display-4">Event Management System</h1>
+    <p class="lead">Manage venues and events through a web interface with secure REST API access.</p>
+    <hr class="my-4">
+    <p>This application provides:</p>
+    <ul>
+        <li>Venue and Event management through web interface</li>
+        <li>JWT-protected REST API at <a href="/api">/api</a></li>
+        <li>User registration and authentication</li>
+        <li>Sample data for testing</li>
+    </ul>
+    <div class="mt-4">
+        {% if not app.user %}
+            <a class="btn btn-primary btn-lg" href="{{ path('app_register') }}" role="button">Get Started</a>
+            <a class="btn btn-secondary btn-lg" href="{{ path('app_login') }}" role="button">Login</a>
+        {% else %}
+            <a class="btn btn-primary btn-lg" href="{{ path('app_venue_index') }}" role="button">View Venues</a>
+            <a class="btn btn-success btn-lg" href="{{ path('app_event_index') }}" role="button">View Events</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
